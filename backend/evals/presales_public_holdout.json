@@ -1,0 +1,24 @@
+{
+  "version": "2026-11-30-v1",
+  "source_sha256": "638a12ee5b09822386cdd5618c3f0cad4f2908d3f642ae7db7dff81d1c41a044",
+  "as_of": "2026-11-30T04:00:00Z",
+  "excluded_after_sampling": [134],
+  "cases": [
+    [1472,"after_sales","order"], [2266,"spec","product"], [268,"delivery","product"],
+    [2747,"after_sales","order"], [2697,"promotion","product"], [802,"context","conversation"],
+    [1966,"context","conversation"], [1600,"promotion","product"], [77,"context","conversation"],
+    [898,"dispatch","product"], [2365,"after_sales","order"], [3209,"context","conversation"],
+    [1187,"product_link","product"], [1638,"authenticity","product"], [144,"compare","product"],
+    [790,"context","conversation"], [15,"checkout","conversation"], [480,"spec","product"],
+    [910,"customization","product"], [1980,"price","product"], [617,"shipping_fee","checkout"],
+    [2083,"delivery","checkout"], [1273,"purchase_limit","product"], [311,"compare","product"],
+    [259,"promotion","product"], [2426,"carrier","checkout"], [3005,"checkout","checkout"],
+    [191,"promotion","product"], [474,"after_sales","order"], [911,"customization","product"],
+    [1014,"context","conversation"], [448,"dispatch","product"], [987,"context","conversation"],
+    [2467,"shipping_fee","checkout"], [2238,"after_sales","order"], [838,"dispatch","order"],
+    [1855,"price","product"], [1592,"after_sales","order"], [2580,"technical_help","conversation"],
+    [2690,"after_sales","order"], [754,"price","product"], [9,"after_sales","order"],
+    [1409,"spec","product"], [982,"promotion","product"], [706,"after_sales","order"],
+    [3150,"after_sales","order"], [3004,"spec","product"]
+  ]
+}

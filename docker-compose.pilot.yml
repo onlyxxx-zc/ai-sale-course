@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg19
+    environment:
+      POSTGRES_DB: sales_pilot
+      POSTGRES_PASSWORD: ${PILOT_DB_PASSWORD:?Set a URL-safe PILOT_DB_PASSWORD}
+    volumes:
+      - pilot_db:/var/lib/postgresql
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "sales_pilot"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.pilot
+    environment:
+      BACKEND_MODE: pilot
+      APP_ENV: prod
+      DEBUG: "false"
+      DATABASE_URL: postgresql://postgres:${PILOT_DB_PASSWORD:?Set a URL-safe PILOT_DB_PASSWORD}@db:5432/sales_pilot
+      JWT_SECRET_KEY: ${PILOT_JWT_SECRET:?Set a random PILOT_JWT_SECRET}
+    ports:
+      - "127.0.0.1:${PILOT_PORT:-8029}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=2).close()"]
+      interval: 10s
+      timeout: 3s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  pilot_db:

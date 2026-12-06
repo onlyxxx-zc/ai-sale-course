@@ -1,0 +1,33 @@
+export const studentFieldLabels = {
+  name: '客户',
+  channel: '渠道',
+  city: '城市',
+  education: '店铺',
+  graduationCohort: '会员等级',
+  phone: '电话',
+  className: '商品',
+  jobTitle: '规格',
+  preSalary: '标价',
+  postSalary: '成交价',
+  enrollDate: '咨询日期',
+  graduationDate: '成交日期',
+  douyinOrder: '订单号',
+  status: '状态',
+} as const
+
+export const getStudentModalFieldLabels = (): string[] => [
+  studentFieldLabels.name,
+  studentFieldLabels.channel,
+  studentFieldLabels.city,
+  studentFieldLabels.education,
+  studentFieldLabels.graduationCohort,
+  studentFieldLabels.phone,
+  studentFieldLabels.className,
+  studentFieldLabels.jobTitle,
+  studentFieldLabels.preSalary,
+  studentFieldLabels.postSalary,
+  studentFieldLabels.enrollDate,
+  studentFieldLabels.graduationDate,
+  studentFieldLabels.douyinOrder,
+  studentFieldLabels.status,
+]

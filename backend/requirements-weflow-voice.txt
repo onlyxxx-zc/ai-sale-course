@@ -1,0 +1,5 @@
+# Optional CPU speech recognition for direct WeFlow-Lite imports.
+# Install in the backend environment: uv pip install -c requirements.txt -r requirements-weflow-voice.txt
+faster-whisper==1.2.1
+opencc-python-reimplemented==0.1.7
+sherpa-onnx==2.0.3

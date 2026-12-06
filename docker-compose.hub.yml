@@ -1,0 +1,68 @@
+name: ecom-content-hub
+x-hub: &hub
+  image: ecom-content-hub:local
+  build:
+    context: ./backend
+    dockerfile: Dockerfile.hub
+  environment: &common
+    BACKEND_MODE: hub
+    DATABASE_URL: postgresql://postgres:${HUB_DB_PASSWORD:?set HUB_DB_PASSWORD}@db:5432/ecom_hub
+    JWT_SECRET_KEY: ${HUB_JWT_SECRET:?set HUB_JWT_SECRET}
+    APP_ENV: prod
+    HUB_EMBEDDING_URL: ${HUB_EMBEDDING_URL:-}
+    HUB_EMBEDDING_MODEL: ${HUB_EMBEDDING_MODEL:-}
+    HUB_EMBEDDING_KEY: ${HUB_EMBEDDING_KEY:-}
+    TOS_ACCESS_KEY: ${TOS_ACCESS_KEY:-}
+    TOS_SECRET_KEY: ${TOS_SECRET_KEY:-}
+    TOS_ENDPOINT: ${TOS_ENDPOINT:-}
+    TOS_REGION: ${TOS_REGION:-cn-beijing}
+    TOS_BUCKET: ${TOS_BUCKET:-}
+    HUB_MEDIA_SOURCE_HOSTS: ${HUB_MEDIA_SOURCE_HOSTS:-}
+    HUB_MEDIA_LOCAL_DIR: ${HUB_MEDIA_LOCAL_DIR:-}
+  volumes:
+    - media:/var/lib/ecom-media
+  restart: unless-stopped
+services:
+  db:
+    image: pgvector/pgvector:pg19
+    environment:
+      POSTGRES_DB: ecom_hub
+      POSTGRES_PASSWORD: ${HUB_DB_PASSWORD:?set HUB_DB_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres","-d","ecom_hub"]
+      interval: 4s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+  api:
+    <<: *hub
+    environment:
+      <<: *common
+      TRAINING_BRIDGE_KEY: ${TRAINING_BRIDGE_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${HUB_PORT:-8030}:8000"
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready',timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  worker:
+    <<: *hub
+    command: ["/app/.venv/bin/python","-m","app.hub.worker"]
+    environment:
+      <<: *common
+      HUB_MODEL_BASE_URL: ${HUB_MODEL_BASE_URL:-}
+      HUB_MODEL_KEY: ${HUB_MODEL_KEY:-}
+      HUB_MODEL_NAME: ${HUB_MODEL_NAME:-}
+      HUB_MODEL_PROTOCOL: ${HUB_MODEL_PROTOCOL:-chat_completions}
+    depends_on:
+      api:
+        condition: service_healthy
+volumes:
+  data:
+  media:

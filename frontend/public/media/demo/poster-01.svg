@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="520" cy="110" r="190" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="90" cy="690" r="220" fill="#ffffff" fill-opacity="0.06"/>
+  <rect x="44" y="48" width="512" height="704" rx="28" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+  <rect x="76" y="96" width="180" height="42" rx="21" fill="#dbeafe"/>
+  <text x="166" y="123" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">2026 春季上新</text>
+  <text x="76" y="245" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="38" font-weight="700" fill="#ffffff">新疆长绒纯棉重磅 T 恤</text>
+  <text x="76" y="302" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="22" fill="#ffffff" fill-opacity="0.9">限时立减 ¥40 · 券后 ¥89</text>
+  <rect x="76" y="360" width="448" height="236" rx="20" fill="#ffffff" fill-opacity="0.95"/>
+  <rect x="108" y="396" width="120" height="14" rx="7" fill="#2563eb" fill-opacity="0.25"/>
+  <rect x="108" y="428" width="384" height="16" rx="8" fill="#0f172a" fill-opacity="0.12"/>
+  <rect x="108" y="460" width="320" height="16" rx="8" fill="#0f172a" fill-opacity="0.08"/>
+  <rect x="108" y="514" width="176" height="48" rx="12" fill="#2563eb"/>
+  <text x="196" y="545" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">立即锁单享优惠</text>
+  <text x="76" y="690" font-family="PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#ffffff" fill-opacity="0.82">旗舰店热销 TOP 1</text>
+  <text x="524" y="690" font-family="monospace" font-size="16" fill="#ffffff" fill-opacity="0.65" text-anchor="end">AI SALES HUB</text>
+</svg>

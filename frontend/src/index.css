@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core Surface Layers — Cool Alabaster & Pure Porcelain */
+    --bg-canvas: #f3f5f9;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --bg-muted: #eef2f6;
+
+    /* Typography Ink Hierarchy — Midnight Slate */
+    --ink-primary: #0f172a;
+    --ink-secondary: #475569;
+    --ink-tertiary: #64748b;
+
+    /* Borders */
+    --border-subtle: #e2e8f0;
+    --border-default: #cbd5e1;
+
+    /* Brand Accent — Royal Cobalt */
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --accent-ink: #1e40af;
+
+    /* Semantic Status */
+    --success: #059669;
+    --success-soft: #ecfdf5;
+    --warning: #d97706;
+    --warning-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--border-subtle);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: "Geist", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Browser surface polish */
+  ::selection {
+    background: rgba(37, 99, 235, 0.16);
+    color: #0f172a;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Crisp thin scrollbars matching cool slate palette */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  dialog::backdrop {
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@layer components {
+  /* Standard Form Controls */
+  .sf-input {
+    @apply h-9 w-full rounded-[10px] border border-slate-200 bg-white px-3 text-[13.5px] text-slate-900 placeholder:text-slate-400 transition-all duration-150 hover:border-slate-300 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400;
+  }
+
+  .sf-textarea {
+    @apply w-full rounded-[10px] border border-slate-200 bg-white px-3 py-2 text-[13.5px] leading-relaxed text-slate-900 placeholder:text-slate-400 transition-all duration-150 hover:border-slate-300 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400;
+  }
+
+  .sf-select {
+    @apply h-9 rounded-[10px] border border-slate-200 bg-white pl-3 pr-8 text-[13.5px] text-slate-900 transition-all duration-150 hover:border-slate-300 focus:border-cobalt-600 focus:outline-none focus:ring-2 focus:ring-cobalt-600/15 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400 appearance-none cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  /* Tactile Buttons */
+  .sf-btn-primary {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-cobalt-600 px-3.5 text-[13.5px] font-medium text-white shadow-card transition-all duration-150 hover:bg-cobalt-700 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .sf-btn-secondary {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] border border-slate-200 bg-white px-3.5 text-[13.5px] font-medium text-slate-700 shadow-card transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .sf-btn-danger {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] bg-rose-600 px-3.5 text-[13.5px] font-medium text-white shadow-card transition-all duration-150 hover:bg-rose-700 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .sf-btn-ghost {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 text-[13.5px] font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .sf-icon-btn {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  /* Tabular numerals helper */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Highlighted search term */
+  .sf-mark {
+    @apply rounded bg-cobalt-100 px-1 py-0.5 font-medium text-cobalt-900;
+  }
+
+  /* Custom thin horizontal scrollbar for tags */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Subtle architectural dot grid for empty/auth stages */
+  .sf-auth-grid {
+    background-image:
+      linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+}
+
+/* Mobile touch-target comfort strictly aligned with appLayout.ts WIDE_QUERY = '(min-width: 901px)' */
+@media (max-width: 900px) {
+  .sf-input,
+  .sf-select,
+  .sf-btn-primary,
+  .sf-btn-secondary,
+  .sf-btn-danger {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

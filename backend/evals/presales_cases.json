@@ -1,0 +1,53 @@
+{
+  "as_of": "2026-11-30T04:00:00Z",
+  "catalog": {
+    "shop_name": "验收资料（虚构）",
+    "products": [
+      {"sku":"A","name":"轻便款","facts":[
+        {"kind":"spec","label":"容量","value":"350 mL","source":"商品规格 A"},
+        {"kind":"spec","label":"颜色","value":"黑色、红色","source":"商品规格 A"},
+        {"kind":"spec","label":"规格/包装","value":"单件装","source":"商品规格 A"},
+        {"kind":"price","label":"售价","value":"89 元","source":"验收价表 A","valid_until":"2026-12-01T04:00:00Z"},
+        {"kind":"stock","label":"库存","value":"有货","source":"验收库存 A","valid_until":"2026-12-01T04:00:00Z"},
+        {"kind":"dispatch","label":"发货","value":"工作日可当天发货","source":"验收发货 A","conditions":"当天 14 点前付款","valid_until":"2026-12-01T04:00:00Z"}
+      ]},
+      {"sku":"B","name":"大容量款","facts":[
+        {"kind":"spec","label":"容量","value":"500 mL","source":"商品规格 B"},
+        {"kind":"price","label":"售价","value":"119 元","source":"验收价表 B","valid_until":"2026-12-01T04:00:00Z"}
+      ]}
+    ],
+    "policies": [{"kind":"after_sales_policy","label":"七天无理由退货","value":"以订单和商品适用范围为准","source":"验收退换规则"}]
+  },
+  "cases": [
+    {"id":"cs-price","source":"qingshan-cs (改写)","question":"这款现在卖多少钱？","skus":["A"],"intents":["price"],"resolution":"ready","evidence":["price"]},
+    {"id":"cs-promotion-available","source":"qingshan-cs:776 (改写)","question":"双十一优惠活动还有吗？","skus":["A"],"intents":["promotion"],"resolution":"needs_verification","evidence":[]},
+    {"id":"cs-promotion-discount","source":"qingshan-cs:778 (改写)","question":"这个现在打折吗？","skus":["A"],"intents":["promotion"],"resolution":"needs_verification","evidence":[]},
+    {"id":"cs-coupon","source":"qingshan-cs:803 (改写)","question":"用券能便宜多少？","skus":["A"],"intents":["promotion"],"resolution":"needs_verification","evidence":[]},
+    {"id":"cs-color-availability","source":"qingshan-cs:552 (改写)","question":"红色还有吗？","skus":["A"],"intents":["stock"],"resolution":"needs_verification","evidence":[]},
+    {"id":"cs-size-availability","source":"qingshan-cs:451 (改写)","question":"这件还有 38 码吗？","skus":["A"],"intents":["stock"],"resolution":"needs_verification","evidence":[]},
+    {"id":"cs-stock","source":"qingshan-cs:757 (改写)","question":"这款有现货吗？","skus":["A"],"intents":["stock"],"resolution":"ready","evidence":["stock"]},
+    {"id":"cs-color-spec","source":"qingshan-cs:880 (改写)","question":"这款有红色吗？","skus":["A"],"intents":["spec"],"resolution":"ready","evidence":["spec"]},
+    {"id":"cs-feature","source":"qingshan-cs:870 (改写)","question":"这款支持 5G 吗？","skus":["A"],"intents":["spec"],"resolution":"needs_verification","evidence":[]},
+    {"id":"cs-order-late","source":"qingshan-cs:175 (改写)","question":"订单怎么还没发？","skus":["A"],"intents":["after_sales"],"resolution":"route_after_sales","evidence":[]},
+    {"id":"cs-order-when","source":"qingshan-cs:455 (改写)","question":"我这个订单什么时候到？","skus":["A"],"intents":["after_sales"],"resolution":"route_after_sales","evidence":[]},
+    {"id":"cs-general-delivery","source":"qingshan-cs:892 (改写)","question":"一般快递几天到？","skus":["A"],"intents":["delivery"],"resolution":"needs_verification","evidence":[]},
+    {"id":"cs-after-sale-policy","source":"qingshan-cs:607 (改写)","question":"下单前确认下，支持七天无理由退货吗？","skus":["A"],"intents":["purchase_policy"],"resolution":"ready","evidence":["after_sales_policy"]},
+    {"id":"cs-invoice-order","source":"qingshan-cs:469 (改写)","question":"我这个订单能开专票吗？","skus":["A"],"intents":["after_sales"],"resolution":"route_after_sales","evidence":[]},
+    {"id":"cs-payment","source":"qingshan-cs:986 (改写)","question":"可以用微信支付吗？","skus":["A"],"intents":["payment"],"resolution":"needs_verification","evidence":[]},
+    {"id":"as-damage","source":"qingshan-as:699 (改写)","question":"收到的商品有瑕疵影响使用。","skus":["A"],"intents":["after_sales"],"resolution":"route_after_sales","evidence":[]},
+    {"id":"as-comparison","source":"qingshan-as:221 (改写)","question":"发来的实物和图片完全不一样，我要投诉！","skus":["A"],"intents":["after_sales"],"resolution":"route_after_sales","evidence":[]},
+    {"id":"as-return","source":"qingshan-as:665 (改写)","question":"收到货有瑕疵，想换货。","skus":["A"],"intents":["after_sales"],"resolution":"route_after_sales","evidence":[]},
+    {"id":"shop-ack","source":"店铺 dev:4859 (改写)","question":"好滴，我再看看。","skus":["A"],"intents":[],"resolution":"no_reply_needed","evidence":[]},
+    {"id":"shop-greeting","source":"店铺 dev:12661 (改写)","question":"在吗亲？","skus":[],"intents":[],"resolution":"needs_clarification","evidence":[]},
+    {"id":"shop-gift","source":"店铺 dev:14322 (改写)","question":"有没有送什么小礼品呀？","skus":["A"],"intents":["promotion"],"resolution":"needs_verification","evidence":[]},
+    {"id":"shop-package","source":"店铺 test:708 (改写)","question":"请问这是盒装的吗？","skus":["A"],"intents":["spec"],"resolution":"needs_verification","evidence":[]},
+    {"id":"shop-fee","source":"店铺 test:398 (改写)","question":"包邮和不包邮的一起买还要运费吗？","skus":["A"],"intents":["shipping_fee"],"resolution":"needs_verification","evidence":[]},
+    {"id":"shop-dispatch","source":"店铺 dev:15789 (改写)","question":"买这个什么时候能发货？","skus":["A"],"intents":["dispatch"],"resolution":"ready","evidence":["dispatch"]},
+    {"id":"mixed-price-and-dispatch","source":"补充边界用例","question":"多少元？现在下单什么时候发？","skus":["A"],"intents":["price","dispatch"],"resolution":"ready","evidence":["price","dispatch"]},
+    {"id":"mixed-compare-price","source":"补充边界用例","question":"两款价格相差多少？","skus":["A","B"],"intents":["compare","price"],"resolution":"ready","evidence":["price"]},
+    {"id":"mixed-compare-and-dispatch","source":"补充边界用例","question":"两款容量相差多少？今天能发吗？","skus":["A","B"],"intents":["compare","spec","dispatch"],"resolution":"needs_clarification","evidence":["spec"]},
+    {"id":"mixed-shipping-and-promotion","source":"补充边界用例","question":"有优惠券吗，需要付邮费吗？","skus":["A"],"intents":["promotion","shipping_fee"],"resolution":"needs_verification","evidence":[]},
+    {"id":"order-payment-failed","source":"补充边界用例","question":"我的订单刚才支付失败，怎么办？","skus":["A"],"intents":["after_sales"],"resolution":"route_after_sales","evidence":[]},
+    {"id":"order-refund-reference","source":"补充边界用例","question":"我昨天申请的退款怎么还没到账？","skus":["A"],"intents":["after_sales"],"resolution":"route_after_sales","evidence":[]}
+  ]
+}
